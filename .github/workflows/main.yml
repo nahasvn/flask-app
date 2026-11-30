@@ -30,3 +30,15 @@ jobs:
       - name: Check Python syntax
         run: |
           python -m py_compile app.py
+
+      - name: Test Flask application
+        run: |
+          python -c "from app import app; print('Flask application loaded successfully')"
+
+      - name: Build Status
+        if: success()
+        run: echo "BUILD SUCCESSFUL!"
+
+      - name: Build Failed
+        if: failure()
+        run: echo "BUILD FAILED!"
